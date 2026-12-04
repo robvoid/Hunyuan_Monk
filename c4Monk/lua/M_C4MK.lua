@@ -352,6 +352,45 @@ function C4MK_Close()
 	C4MK_ClosedAt = C4MK_Now()
 end
 
+-- 退出到主菜单 / 读档 / 关游戏时强制收起：
+-- 引擎已经把会话清掉，但菜单栈不会自动清，面板会挂在主菜单上，
+-- 下次进游戏再点一下就崩；同时 C4MK_Sprite 已经失效，必须一起清掉。
+function C4MK_ForceClose(reason)
+	local wasOpen = C4MK_IsPanelOpen()
+	if wasOpen and Infinity_PopMenu then
+		local ok, err = pcall(Infinity_PopMenu, C4MK_MenuName)
+		C4MK_Dbg("force pop (" .. tostring(reason) .. ") -> " .. tostring(ok) .. " " .. tostring(err))
+	end
+	C4MK_IsOpen = false
+	C4MK_Sprite = nil
+	C4MK_ClosedAt = nil
+	return wasOpen
+end
+
+-- 把面板绑到父 HUD 的 onClose：HUD 一收（回主菜单、换界面）就跟着收，
+-- 比 AddDestroyedListener 更早，不会把残栈留给下一次进游戏。
+C4MK_ActionbarOnClose = nil
+
+function C4MK_HookActionbarClose()
+	if not EEex_Menu_Find or not EEex_Menu_GetItemFunction or not EEex_Menu_SetItemFunction then
+		return false
+	end
+	local menu = EEex_Menu_Find("WORLD_ACTIONBAR")
+	if not menu or not menu.reference_onClose then return false end
+
+	local current = EEex_Menu_GetItemFunction(menu.reference_onClose)
+	-- 同一次 UI 载入里重复调用不要重复包
+	if C4MK_ActionbarOnClose and current == C4MK_ActionbarOnClose then return true end
+
+	local old = type(current) == "function" and current or function() end
+	C4MK_ActionbarOnClose = function()
+		pcall(C4MK_ForceClose, "actionbar close")
+		return old()
+	end
+	EEex_Menu_SetItemFunction(menu.reference_onClose, C4MK_ActionbarOnClose)
+	return true
+end
+
 function C4MK_Toggle(sprite)
 	if C4MK_IsPanelOpen() then
 		C4MK_Close()
@@ -397,6 +436,30 @@ if EEex_Menu_LoadFile and EEex_Menu_AddAfterMainFileLoadedListener then
 		if C4MK_DEBUG then
 			pcall(print, "[C4MK] load c4mksp -> " .. tostring(ok) .. " " .. tostring(err))
 		end
+		-- HUD 收起时同步收面板（比 AddDestroyedListener 更早）
+		pcall(C4MK_HookActionbarClose)
+	end)
+end
+
+-- 会话销毁（回主菜单 / 读档 / 退游戏）：先把面板从菜单栈摘下来，再清掉角色指针
+if EEex_GameState_AddDestroyedListener then
+	EEex_GameState_AddDestroyedListener(function()
+		local ok, err = pcall(C4MK_ForceClose, "destroyed")
+		if not ok and C4MK_DEBUG then pcall(print, "[C4MK] destroyed close -> " .. tostring(err)) end
+	end)
+end
+
+-- 新会话初始化：上一次异常退出可能把面板留在栈上，这里再兜一次
+if EEex_GameState_AddInitializedListener then
+	EEex_GameState_AddInitializedListener(function()
+		pcall(function()
+			if Infinity_IsMenuOnStack and Infinity_PopMenu then
+				local on = Infinity_IsMenuOnStack(C4MK_MenuName)
+				if on == true or on == 1 then Infinity_PopMenu(C4MK_MenuName) end
+			end
+		end)
+		C4MK_IsOpen = false
+		C4MK_Sprite = nil
 	end)
 end
 
