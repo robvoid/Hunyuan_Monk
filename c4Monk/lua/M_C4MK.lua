@@ -171,7 +171,7 @@ local UI_TEXT_KEYS = {
 	"summary", "summary_empty", "learned", "unlearned", "req_level",
 	"full", "next_plain", "next_locked", "next_met", "cannot",
 	"hla_by", "hla_hint", "no_target", "hla_only", "maxed",
-	"no_points", "need_level",
+	"no_points", "need_level", "pip_on", "pip_off",
 }
 
 C4MK_UI_FALLBACK = {
@@ -197,6 +197,9 @@ C4MK_UI_FALLBACK = {
 	maxed = "Already at maximum rank",
 	no_points = "Not enough skill points",
 	need_level = "Requires character level %d",
+	-- 英文 UI 字体（NORMAL.TTF）没有 ●○，兜底用全字体都有的 • 和 –；中文由 tra 给 ●○
+	pip_on = "•",
+	pip_off = "–",
 }
 
 C4MK_UiText = {}
@@ -345,8 +348,16 @@ end
 -- 显示
 ----------------------------------------------------------------------
 
+-- 圆点之间留一个空格：连写的 ●○○○○ 在英文 13pt 下几乎糊成一条，
+-- 分不清已学几级（每级占一格）。字形按语言取（英文 UI 字体没有 ●○）。
 function C4MK_Pips(cur, max)
-	return repeat_str("●", cur) .. repeat_str("○", max - cur)
+	if max <= 0 then return "" end
+	local on, off = C4MK_Lbl("pip_on"), C4MK_Lbl("pip_off")
+	local t = {}
+	for i = 1, max do
+		t[i] = (i <= cur) and on or off
+	end
+	return table.concat(t, " ")
 end
 
 -- ⚠️ 渲染路径不许碰引擎：
@@ -493,7 +504,7 @@ function C4MK_Open(sprite)
 	C4MK_Dbg("push " .. C4MK_MenuName .. " -> " .. tostring(ok) .. " " .. tostring(err))
 	if C4MK_DEBUG then
 		-- 探针：元素找不到时 Infinity_SetArea 会抛 Lua 错，可据此判断菜单是否真被引擎注册
-		local ok2, err2 = pcall(Infinity_SetArea, "C4MK_Bg", 100, 120, 820, 344)
+		local ok2, err2 = pcall(Infinity_SetArea, "C4MK_Bg", 82, 120, 860, 344)
 		C4MK_Dbg("setarea -> " .. tostring(ok2) .. " " .. tostring(err2))
 	end
 	C4MK_IsOpen = true

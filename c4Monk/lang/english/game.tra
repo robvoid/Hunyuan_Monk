@@ -321,13 +321,13 @@ Requires: Skyrend Palm IV~
 
 // Panel UI (resolved to strrefs by lib/sp_ui.tph; see lang/ui_keys.tsv)
 
-@3000 = ~Hunyuan Monk · Skill Points~
+@3000 = ~Hunyuan Monk • Skill Points~
 @3001 = ~Close~
-@3002 = ~〔Movement Arts〕~
-@3003 = ~〔Inner Arts〕~
-@3004 = ~〔Fist Arts〕~
-@3010 = ~%d left · %d / %d spent~
-@3011 = ~0 left · 0 / 0 spent~
+@3002 = ~[Movement Arts]~
+@3003 = ~[Inner Arts]~
+@3004 = ~[Fist Arts]~
+@3010 = ~%d left • %d / %d spent~
+@3011 = ~0 left • 0 / 0 spent~
 @3012 = ~Learned~
 @3013 = ~Unlearned~
 @3014 = ~Requires level %d~
@@ -343,6 +343,11 @@ Requires: Skyrend Palm IV~
 @3024 = ~Already at maximum rank~
 @3025 = ~Not enough skill points~
 @3026 = ~Requires character level %d~
+
+// Rank pips. NORMAL.TTF (the English UI font) has no circle glyphs at all:
+// ●/○ show up as tofu. Bullet + en dash are present in NORMAL and in every CJK font.
+@3030 = ~•~
+@3031 = ~–~
 
 // Panel tooltip wrap width, in display units (ASCII = 1, CJK = 2).
 // Latin-script / other narrow scripts: ~48~; CJK and Hangul: ~24~.

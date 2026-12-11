@@ -1,5 +1,7 @@
 # 混元武僧
 
+简体中文 ｜ [English](README_EN.md)
+
 **作者：c4_angel, spark_gs_gs**  
 
 **视觉项目作者：果子狸**  

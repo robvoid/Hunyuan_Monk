@@ -4,7 +4,7 @@
   c4Monk/bam/c4mkf1b.bam .. c4mkf7b.bam   拳法七条线图标（32x32）
   c4Monk/bam/c4mkm1b.bam .. c4mkm4b.bam   心法四条图标（32x32）
   c4Monk/bam/c4mkbdb.bam                  高等混元身法（金星）
-  c4Monk/bam/c4mkspbg.bam                 面板底板（820x344，全不透明）
+  c4Monk/bam/c4mkspbg.bam                 面板底板（860x344，全不透明）
 
 用法：python tools/make_ui_icons.py [--preview out.png]
 只依赖 Pillow。生成后用 ni 无法校验 MENU，得进游戏看。
@@ -20,7 +20,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 W = H = 32
 SS = 8  # 超采样倍数
 
-PANEL_W, PANEL_H = 820, 344
+PANEL_W, PANEL_H = 860, 344
 
 BASE = (20, 21, 26)      # 盘面底色
 INK = (10, 10, 13)       # 图形描边

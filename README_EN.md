@@ -1,5 +1,7 @@
 # Hunyuan Monk
 
+[简体中文](README.md) ｜ English
+
 **Authors: c4_angel, spark_gs_gs**
 
 **Visual design: 果子狸**
@@ -14,7 +16,7 @@ To translate the mod or add a new language, see [docs/adding-a-language.md](docs
 
 Hunyuan Monk: Monks are warriors who seek perfection through contemplation as well as action. They are versatile fighters, especially skilled at unarmed combat without armor. As they grow, Hunyuan monks learn to diversify their unarmed strikes or to strengthen other aspects of their bodies, making themselves more valuable in battle.
 
-<!-- English screenshot: save it as docs/hunyuan_skill_ui_en.png; the <img> below picks it up automatically. -->
+
 <img src="docs/hunyuan_skill_ui_en.png" width="1280" alt="Hunyuan Monk skill point panel (English)">
 
 #### Class Features:

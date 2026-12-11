@@ -58,6 +58,8 @@ C4MK_TXT = {
 	ui_maxed = "%ui_maxed%",
 	ui_no_points = "%ui_no_points%",
 	ui_need_level = "%ui_need_level%",
+	ui_pip_on = "%ui_pip_on%",
+	ui_pip_off = "%ui_pip_off%",
 
 	-- 提示文本折行宽度（显示单位：ASCII=1，CJK=2）的 strref；文本是 game.tra 的 @3005
 	wrap_ref = "%ui_wrap_ref%",

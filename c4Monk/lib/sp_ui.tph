@@ -5,7 +5,16 @@
 // EEex 的有无由 tp2 里组件 1 的 REQUIRE_PREDICATE 把关，这里不再判断
 // （M_C4MK.lua 顶部还有 `if EEex_Active == false then return end` 兜底）。
 
-COPY ~%mod_root%/menu/c4mksp.menu~ ~override/c4mksp.menu~
+// 行文字字号按语言：CJK 15，拉丁字母 13（英文名太长，15pt 时名字+圆点+进度挤在一起）。
+// .menu 是文本资源，用 COPY ... EVAL 把 %c4mk_row_pt% 换成数字再进 override。
+// 注意：`(a) OR (b)` 连写在 WeiDU 25100 里不生效（条件恒假），只能一条条判。
+OUTER_SET c4mk_row_pt = 13
+ACTION_IF (~%LANGUAGE%~ STRING_COMPARE_CASE ~schinese~ = 0) BEGIN OUTER_SET c4mk_row_pt = 15 END
+ACTION_IF (~%LANGUAGE%~ STRING_COMPARE_CASE ~tchinese~ = 0) BEGIN OUTER_SET c4mk_row_pt = 15 END
+ACTION_IF (~%LANGUAGE%~ STRING_COMPARE_CASE ~japanese~ = 0) BEGIN OUTER_SET c4mk_row_pt = 15 END
+ACTION_IF (~%LANGUAGE%~ STRING_COMPARE_CASE ~korean~ = 0) BEGIN OUTER_SET c4mk_row_pt = 15 END
+
+COPY ~%mod_root%/menu/c4mksp.menu~ ~override/c4mksp.menu~ EVAL
 	COPY ~%mod_root%/lua/M_C4MK.lua~   ~override/M_C4MK.lua~
 
 	// tra → strref（名称）
@@ -61,6 +70,9 @@ COPY ~%mod_root%/menu/c4mksp.menu~ ~override/c4mksp.menu~
 	OUTER_SET ui_maxed = RESOLVE_STR_REF (@3024)
 	OUTER_SET ui_no_points = RESOLVE_STR_REF (@3025)
 	OUTER_SET ui_need_level = RESOLVE_STR_REF (@3026)
+	// 技能点圆点：英文 UI 字体（NORMAL.TTF）没有 ●○，各语言自己给字形
+	OUTER_SET ui_pip_on = RESOLVE_STR_REF (@3030)
+	OUTER_SET ui_pip_off = RESOLVE_STR_REF (@3031)
 
 	// 提示文本折行宽度（显示单位：ASCII=1，CJK=2）走 tra 的 @3005，
 	// 加新语言只需在 game.tra 里给 @3005 一个数值，不必改这里。

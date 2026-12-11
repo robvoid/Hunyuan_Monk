@@ -135,6 +135,11 @@ PopMenu  → onclose → 元素从显示栈移除
 - **字号**：`text point <n>` 在小节里对 `label` / `text` / `button` 都合法（UI.MENU 里有 45 处写在 `text`
   元素内，不是只给 `label`）。它只改元素自己的文字，**tooltip 不受影响**——想让页面字大、悬停提示不变大，
   加 `text point` 就够，不要去动全局字体。
+- **英文 UI 字体缺字形**：英文走 `NORMAL.TTF`（tooltip 走 `TOOLTIP.TTF`），这两个字体**没有** `● ○ · 〔〕`，
+  写进 tra 或 Lua 就是方块；中文走 SIMSUN / NOTOSANS / 自定义 HANBOLD，这些都齐。六套字体都有的符号只有
+  `• – — « » °` 和 ASCII。所以面板圆点按语言给（中文 `● ○`、英文 `• –`，tra 的 `@3030/@3031`），
+  章节括号中文 `〔身法〕`、英文 `[Movement Arts]`，标题/汇总的分隔符中文 `·`、英文 `•`。
+  加新语言前先拿 `fontTools` 把 tra 里的非 ASCII 字符对一遍该语言 UI 字体（`cmap` 里没有就是方块）。
 - **底色**：`rectangle` 只能用引擎预置样式（0–4），颜色/纹理不可控，`opacity 1000` 也未必真的全不透明。
   要确定的深色底板就生成一张同尺寸的不透明 BAM，`bam` + `scaleToClip` 铺满，`rectangle` 留在下面兜底。
 - **关闭按钮放右上，别放右下**：消息栏/文字框被玩家拉大后会盖住面板底部，右下角的按钮看着在、点不到。
