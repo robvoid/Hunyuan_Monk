@@ -41,7 +41,7 @@ menu
 	{
 		area 120 132 360 30
 		enabled true
-		text "混元武僧 · 技能点"
+		text lua "C4MK_Lbl('title')"
 		text point 18
 		text align left center
 		text color 255 255 255 255
@@ -63,7 +63,7 @@ menu
 	{
 		area 120 170 240 24
 		enabled true
-		text "〔身法〕"
+		text lua "C4MK_Lbl('sec_body')"
 		text point 15
 		text align left center
 		text color 220 200 160 255
@@ -73,7 +73,7 @@ menu
 	{
 		area 120 266 240 24
 		enabled true
-		text "〔心法〕"
+		text lua "C4MK_Lbl('sec_mind')"
 		text point 15
 		text align left center
 		text color 220 200 160 255
@@ -97,7 +97,7 @@ menu
 
 	text
 	{
-		area 160 196 300 28
+		area 160 196 340 28
 		action "C4MK_Buy('body')"
 		actionAlt "C4MK_Buy('body')"
 		tooltip lua "C4MK_Tip('body')"
@@ -127,7 +127,7 @@ menu
 
 	label
 	{
-		area 160 232 300 28
+		area 160 232 340 28
 		enabled true
 		text lua "C4MK_Text('bodyx')"
 		text point 15
@@ -153,7 +153,7 @@ menu
 
 	text
 	{
-		area 160 292 300 28
+		area 160 292 340 28
 		action "C4MK_Buy('m1')"
 		actionAlt "C4MK_Buy('m1')"
 		tooltip lua "C4MK_Tip('m1')"
@@ -183,7 +183,7 @@ menu
 
 	text
 	{
-		area 160 328 300 28
+		area 160 328 340 28
 		action "C4MK_Buy('m2')"
 		actionAlt "C4MK_Buy('m2')"
 		tooltip lua "C4MK_Tip('m2')"
@@ -213,7 +213,7 @@ menu
 
 	text
 	{
-		area 160 364 300 28
+		area 160 364 340 28
 		action "C4MK_Buy('m3')"
 		actionAlt "C4MK_Buy('m3')"
 		tooltip lua "C4MK_Tip('m3')"
@@ -243,7 +243,7 @@ menu
 
 	text
 	{
-		area 160 400 300 28
+		area 160 400 340 28
 		action "C4MK_Buy('m4')"
 		actionAlt "C4MK_Buy('m4')"
 		tooltip lua "C4MK_Tip('m4')"
@@ -261,7 +261,7 @@ menu
 	{
 		area 520 170 240 24
 		enabled true
-		text "〔拳法〕"
+		text lua "C4MK_Lbl('sec_fist')"
 		text point 15
 		text align left center
 		text color 220 200 160 255
@@ -285,7 +285,7 @@ menu
 
 	text
 	{
-		area 560 196 336 28
+		area 560 196 340 28
 		action "C4MK_Buy('f1')"
 		actionAlt "C4MK_Buy('f1')"
 		tooltip lua "C4MK_Tip('f1')"
@@ -315,7 +315,7 @@ menu
 
 	text
 	{
-		area 560 232 336 28
+		area 560 232 340 28
 		action "C4MK_Buy('f2')"
 		actionAlt "C4MK_Buy('f2')"
 		tooltip lua "C4MK_Tip('f2')"
@@ -345,7 +345,7 @@ menu
 
 	text
 	{
-		area 560 268 336 28
+		area 560 268 340 28
 		action "C4MK_Buy('f3')"
 		actionAlt "C4MK_Buy('f3')"
 		tooltip lua "C4MK_Tip('f3')"
@@ -375,7 +375,7 @@ menu
 
 	text
 	{
-		area 560 304 336 28
+		area 560 304 340 28
 		action "C4MK_Buy('f4')"
 		actionAlt "C4MK_Buy('f4')"
 		tooltip lua "C4MK_Tip('f4')"
@@ -405,7 +405,7 @@ menu
 
 	text
 	{
-		area 560 340 336 28
+		area 560 340 340 28
 		action "C4MK_Buy('f5')"
 		actionAlt "C4MK_Buy('f5')"
 		tooltip lua "C4MK_Tip('f5')"
@@ -435,7 +435,7 @@ menu
 
 	text
 	{
-		area 560 376 336 28
+		area 560 376 340 28
 		action "C4MK_Buy('f6')"
 		actionAlt "C4MK_Buy('f6')"
 		tooltip lua "C4MK_Tip('f6')"
@@ -465,7 +465,7 @@ menu
 
 	text
 	{
-		area 560 412 336 28
+		area 560 412 340 28
 		action "C4MK_Buy('f7')"
 		actionAlt "C4MK_Buy('f7')"
 		tooltip lua "C4MK_Tip('f7')"
@@ -496,7 +496,7 @@ menu
 		enabled true
 		action "C4MK_Close()"
 		actionAlt "C4MK_Close()"
-		text "关闭"
+		text lua "C4MK_Lbl('close')"
 		text point 15
 		text align center center
 		text color 255 255 255 255

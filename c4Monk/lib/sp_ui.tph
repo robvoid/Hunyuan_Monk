@@ -1,4 +1,5 @@
 // v5.0：技能点面板（EEex 依赖）
+// v5.1：UI 文本改走 tra → strref，按安装语言注入（见 lang/ui_keys.tsv 与 tools/check_i18n.py）
 // .menu 是纯文本 MENU 资源（参照 EEex 自带的 B3Timer.menu），Lua 走 EEex 的 M_*.lua 自动加载。
 // 名称/说明从 tra 取 strref，注入 M_C4MKT.lua，这样换语言也能跟着变。
 // EEex 的有无由 tp2 里组件 1 的 REQUIRE_PREDICATE 把关，这里不再判断
@@ -37,6 +38,34 @@ COPY ~%mod_root%/menu/c4mksp.menu~ ~override/c4mksp.menu~
 	OUTER_SET d_f6 = RESOLVE_STR_REF (@1601)
 	OUTER_SET d_f7 = RESOLVE_STR_REF (@1701)
 
+	// tra → strref（面板 UI，v5.1；键名见 lang/ui_keys.tsv）
+	OUTER_SET ui_title = RESOLVE_STR_REF (@3000)
+	OUTER_SET ui_close = RESOLVE_STR_REF (@3001)
+	OUTER_SET ui_sec_body = RESOLVE_STR_REF (@3002)
+	OUTER_SET ui_sec_mind = RESOLVE_STR_REF (@3003)
+	OUTER_SET ui_sec_fist = RESOLVE_STR_REF (@3004)
+	OUTER_SET ui_summary = RESOLVE_STR_REF (@3010)
+	OUTER_SET ui_summary_empty = RESOLVE_STR_REF (@3011)
+	OUTER_SET ui_learned = RESOLVE_STR_REF (@3012)
+	OUTER_SET ui_unlearned = RESOLVE_STR_REF (@3013)
+	OUTER_SET ui_req_level = RESOLVE_STR_REF (@3014)
+	OUTER_SET ui_full = RESOLVE_STR_REF (@3015)
+	OUTER_SET ui_next_plain = RESOLVE_STR_REF (@3016)
+	OUTER_SET ui_next_locked = RESOLVE_STR_REF (@3017)
+	OUTER_SET ui_next_met = RESOLVE_STR_REF (@3018)
+	OUTER_SET ui_cannot = RESOLVE_STR_REF (@3019)
+	OUTER_SET ui_hla_by = RESOLVE_STR_REF (@3020)
+	OUTER_SET ui_hla_hint = RESOLVE_STR_REF (@3021)
+	OUTER_SET ui_no_target = RESOLVE_STR_REF (@3022)
+	OUTER_SET ui_hla_only = RESOLVE_STR_REF (@3023)
+	OUTER_SET ui_maxed = RESOLVE_STR_REF (@3024)
+	OUTER_SET ui_no_points = RESOLVE_STR_REF (@3025)
+	OUTER_SET ui_need_level = RESOLVE_STR_REF (@3026)
+
+	// 提示文本折行宽度（显示单位：ASCII=1，CJK=2）走 tra 的 @3005，
+	// 加新语言只需在 game.tra 里给 @3005 一个数值，不必改这里。
+	OUTER_SET ui_wrap_ref = RESOLVE_STR_REF (@3005)
+
 	COPY ~%mod_root%/lua/M_C4MKT.lua~ ~override/M_C4MKT.lua~ EVAL
 
-	PRINT ~c4Monk: 已安装技能点面板（c4mksp.menu + M_C4MK.lua + M_C4MKT.lua）~
+	PRINT @-103

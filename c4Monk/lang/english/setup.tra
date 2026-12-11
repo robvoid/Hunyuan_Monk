@@ -1,0 +1,7 @@
+@-10000 = ~This mod supports Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition and Baldur's Gate: Enhanced Edition Trilogy (EET).~
+@-10001 = ~This component requires EEex, and the game must be started through InfinityLoader.exe.~
+
+@-1 = ~The main component is not installed!~
+@-101 = ~Hunyuan Monk~
+@-102 = ~Patch monk-specific equipment that grants bonuses to unarmed hit and damage (install after any mod that adds new items), otherwise such equipment will not work for the Hunyuan Monk.~
+@-103 = ~c4Monk: installed the skill point panel (c4mksp.menu + M_C4MK.lua + M_C4MKT.lua)~

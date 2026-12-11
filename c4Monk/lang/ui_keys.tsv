@@ -1,0 +1,29 @@
+# Hunyuan Monk 面板 UI 文案契约（v5.1）
+# 列：id <TAB> key <TAB> args <TAB> maxpx <TAB> pt
+# args：- 或逗号分隔的 name:type；type ∈ name|int
+# maxpx：槽位宽度预算（0 = 不校验，比如 tooltip 内的整句）
+# 这些 id 同时存在于 lang/schinese/game.tra 与 lang/english/game.tra，
+# 由 lib/sp_ui.tph 解析成 strref 注入 lua/M_C4MKT.lua；tools/check_i18n.py 校验。
+# 注意：@3005（面板提示折行宽度）不是界面文案，不在本表里，但同样要按语言给值。
+3000	title	-	360	18
+3001	close	-	110	15
+3002	sec_body	-	240	15
+3003	sec_mind	-	240	15
+3004	sec_fist	-	240	15
+3010	summary	left:int,spent:int,total:int	356	14
+3011	summary_empty	-	356	14
+3012	learned	-	84	15
+3013	unlearned	-	110	15
+3014	req_level	level:int	200	15
+3015	full	-	340	15
+3016	next_plain	rank:int	0	15
+3017	next_locked	rank:int,level:int	0	15
+3018	next_met	rank:int	0	15
+3019	cannot	reason:name	0	15
+3020	hla_by	-	0	15
+3021	hla_hint	-	0	15
+3022	no_target	-	0	15
+3023	hla_only	-	0	15
+3024	maxed	-	0	15
+3025	no_points	-	0	15
+3026	need_level	level:int	0	15

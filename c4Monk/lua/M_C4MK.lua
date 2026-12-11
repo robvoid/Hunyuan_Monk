@@ -52,9 +52,20 @@ local function repeat_str(s, n)
 end
 
 -- 按显示宽度折行：ASCII 记 1，UTF-8 多字节字符（中文）记 2。
+-- 英文优先回退到本行最后一个空格，避免从单词中间断开；中文没有空格，照旧硬折。
 -- 不用 utf8 库，LuaJIT(5.1) 没有；也不用 goto。
 function C4MK_Wrap(text, maxw)
-	local out, linew, i, n = {}, 0, 1, #text
+	local out = {}
+	local line = {}      -- { ch, w }
+	local linew = 0
+
+	local function emit()
+		local s = {}
+		for k = 1, #line do s[k] = line[k][1] end
+		out[#out + 1] = table.concat(s)
+	end
+
+	local i, n = 1, #text
 	while i <= n do
 		local b = text:byte(i)
 		local len = 1
@@ -62,20 +73,45 @@ function C4MK_Wrap(text, maxw)
 		elseif b >= 0xE0 then len = 3
 		elseif b >= 0xC0 then len = 2 end
 		local ch = text:sub(i, i + len - 1)
+		i = i + len
+
 		if ch == "\n" then
+			emit()
 			out[#out + 1] = "\n"
+			line = {}
 			linew = 0
 		else
 			local w = (len == 1) and 1 or 2
-			if linew + w > maxw and linew > 0 then
-				out[#out + 1] = "\n"
-				linew = 0
+			if linew + w > maxw and #line > 0 then
+				local cut = nil
+				for k = #line, 1, -1 do
+					if line[k][1] == " " then cut = k break end
+				end
+				if cut and cut > 1 then
+					local carry = {}
+					for k = cut + 1, #line do carry[#carry + 1] = line[k] end
+					local head = {}
+					for k = 1, cut - 1 do head[#head + 1] = line[k] end
+					line = head
+					linew = 0
+					for k = 1, #line do linew = linew + line[k][2] end
+					emit()
+					out[#out + 1] = "\n"
+					line = carry
+					linew = 0
+					for k = 1, #line do linew = linew + line[k][2] end
+				else
+					emit()
+					out[#out + 1] = "\n"
+					line = {}
+					linew = 0
+				end
 			end
-			out[#out + 1] = ch
+			line[#line + 1] = { ch, w }
 			linew = linew + w
 		end
-		i = i + len
 	end
+	emit()
 	return table.concat(out)
 end
 
@@ -89,19 +125,19 @@ end
 ----------------------------------------------------------------------
 
 C4MK_LINES = {
-	{ id = "body",  name = "混元身法",     var = "c4mkbd",  max = 5, kind = "body" },
-	{ id = "bodyx", name = "高等混元身法", var = "c4mkbdx", max = 1, kind = "hla"  },
-	{ id = "m1", name = "凌波微步",   var = "c4mkm1", max = 1, kind = "mental", idx = 1 },
-	{ id = "m2", name = "仙风云体术", var = "c4mkm2", max = 1, kind = "mental", idx = 2 },
-	{ id = "m3", name = "五气朝元",   var = "c4mkm3", max = 1, kind = "mental", idx = 3 },
-	{ id = "m4", name = "凝神归元",   var = "c4mkm4", max = 1, kind = "mental", idx = 4 },
-	{ id = "f1", name = "冰魄", var = "c4mkf1", max = 5, kind = "fist", idx = 1 },
-	{ id = "f2", name = "烈火", var = "c4mkf2", max = 5, kind = "fist", idx = 2 },
-	{ id = "f3", name = "雷音", var = "c4mkf3", max = 5, kind = "fist", idx = 3 },
-	{ id = "f4", name = "蚀骨", var = "c4mkf4", max = 5, kind = "fist", idx = 4 },
-	{ id = "f5", name = "斩铁", var = "c4mkf5", max = 5, kind = "fist", idx = 5 },
-	{ id = "f6", name = "穿心", var = "c4mkf6", max = 5, kind = "fist", idx = 6 },
-	{ id = "f7", name = "疾风", var = "c4mkf7", max = 5, kind = "fist", idx = 7 },
+	{ id = "body",  name = "Hunyuan Movement Arts", var = "c4mkbd",  max = 5, kind = "body" },
+	{ id = "bodyx", name = "Greater Movement",      var = "c4mkbdx", max = 1, kind = "hla"  },
+	{ id = "m1", name = "Wave-Treading Step", var = "c4mkm1", max = 1, kind = "mental", idx = 1 },
+	{ id = "m2", name = "Cloudform Art",      var = "c4mkm2", max = 1, kind = "mental", idx = 2 },
+	{ id = "m3", name = "Five Qi Convergence", var = "c4mkm3", max = 1, kind = "mental", idx = 3 },
+	{ id = "m4", name = "Focused Essence",    var = "c4mkm4", max = 1, kind = "mental", idx = 4 },
+	{ id = "f1", name = "Ice Soul", var = "c4mkf1", max = 5, kind = "fist", idx = 1 },
+	{ id = "f2", name = "Blazing Flame", var = "c4mkf2", max = 5, kind = "fist", idx = 2 },
+	{ id = "f3", name = "Thunder Peal", var = "c4mkf3", max = 5, kind = "fist", idx = 3 },
+	{ id = "f4", name = "Bone Erosion", var = "c4mkf4", max = 5, kind = "fist", idx = 4 },
+	{ id = "f5", name = "Iron Cleave", var = "c4mkf5", max = 5, kind = "fist", idx = 5 },
+	{ id = "f6", name = "Heart Piercer", var = "c4mkf6", max = 5, kind = "fist", idx = 6 },
+	{ id = "f7", name = "Wind Flurry", var = "c4mkf7", max = 5, kind = "fist", idx = 7 },
 }
 
 C4MK_BY_ID = {}
@@ -123,6 +159,89 @@ end
 
 function C4MK_Name(line)
 	return txt("name_" .. line.id) or line.name
+end
+
+----------------------------------------------------------------------
+-- 面板 UI 文本（同样来自 tra 的 strref；C4MK_UI_FALLBACK 是英文兜底）
+--   .menu 的 text lua 每帧读 C4MK_Lbl：只许查缓存，不许调引擎。
+----------------------------------------------------------------------
+
+local UI_TEXT_KEYS = {
+	"title", "close", "sec_body", "sec_mind", "sec_fist",
+	"summary", "summary_empty", "learned", "unlearned", "req_level",
+	"full", "next_plain", "next_locked", "next_met", "cannot",
+	"hla_by", "hla_hint", "no_target", "hla_only", "maxed",
+	"no_points", "need_level",
+}
+
+C4MK_UI_FALLBACK = {
+	title = "Hunyuan Monk · Skill Points",
+	close = "Close",
+	sec_body = "〔Movement Arts〕",
+	sec_mind = "〔Inner Arts〕",
+	sec_fist = "〔Fist Arts〕",
+	summary = "%d left · %d / %d spent",
+	summary_empty = "0 left · 0 / 0 spent",
+	learned = "Learned",
+	unlearned = "Unlearned",
+	req_level = "Requires level %d",
+	full = "Fully trained.",
+	next_plain = "Next rank: 1 point (rank %d)",
+	next_locked = "Next rank: 1 point (rank %d, requires character level %d)",
+	next_met = "Next rank: 1 point (rank %d, level requirement met)",
+	cannot = "Cannot add yet: %s",
+	hla_by = "Granted by an HLA; costs no skill points.",
+	hla_hint = "Choose \"Greater Movement\" from the HLA list to learn it.",
+	no_target = "No target character",
+	hla_only = "Greater Movement is granted by an HLA",
+	maxed = "Already at maximum rank",
+	no_points = "Not enough skill points",
+	need_level = "Requires character level %d",
+}
+
+C4MK_UiText = {}
+C4MK_UiWrap = 48
+
+-- 渲染路径入口（.menu 每帧求值）：只读缓存
+function C4MK_Lbl(key)
+	local s = C4MK_UiText[key]
+	if s then return s end
+	return C4MK_UI_FALLBACK[key] or key
+end
+
+-- 带参数取词；只在 Refresh / Buy 这类安全时机调用
+local function ui(key, ...)
+	local f = C4MK_Lbl(key)
+	if select("#", ...) == 0 then return f end
+	local ok, s = pcall(string.format, f, ...)
+	if ok then return s end
+	return f
+end
+
+-- 唯一读引擎的取词入口：在 C4MK_Refresh（有角色）里调用一次，把 tra 文本
+-- 取进缓存；渲染路径和会话销毁回调都只读 C4MK_UiText。
+function C4MK_LoadUiText()
+	local tbl = C4MK_TXT
+	local out = {}
+	if type(tbl) == "table" then
+		for i = 1, #UI_TEXT_KEYS do
+			local k = UI_TEXT_KEYS[i]
+			local ref = tonumber(tbl["ui_" .. k])
+			if ref then
+				local ok, s = pcall(Infinity_FetchString, ref)
+				if ok and type(s) == "string" and s ~= "" then out[k] = s end
+			end
+		end
+		local wref = tonumber(tbl.wrap_ref)
+		if wref then
+			local ok, s = pcall(Infinity_FetchString, wref)
+			if ok and type(s) == "string" then
+				local w = tonumber(s)
+				if w and w > 0 then C4MK_UiWrap = w end
+			end
+		end
+	end
+	C4MK_UiText = out
 end
 
 ----------------------------------------------------------------------
@@ -166,17 +285,17 @@ end
 function C4MK_BlockReason(id)
 	local line = C4MK_Line(id)
 	local sp = C4MK_Sprite
-	if not line or not sp then return "没有目标角色" end
-	if line.kind == "hla" then return "高等身法由 HLA 提供" end
+	if not line or not sp then return ui("no_target") end
+	if line.kind == "hla" then return ui("hla_only") end
 
 	local cur = loc(sp, line.var)
 	local nextLvl = cur + 1
-	if cur >= line.max then return "已满级" end
-	if C4MK_Left(sp) < 1 then return "技能点不足" end
+	if cur >= line.max then return ui("maxed") end
+	if C4MK_Left(sp) < 1 then return ui("no_points") end
 
 	local need = C4MK_GateNeed(line, nextLvl)
 	if C4MK_Granted(sp) < need then
-		return "需要角色等级 " .. (need * 2)
+		return ui("need_level", need * 2)
 	end
 	return nil
 end
@@ -241,48 +360,48 @@ end
 -- 行文字（只在 C4MK_Refresh 里调用）
 local function LineText(line, cur, name)
 	if line.kind == "hla" then
-		return name .. "    " .. (cur >= 1 and "已学" or "未学")
+		return name .. "  " .. (cur >= 1 and ui("learned") or ui("unlearned"))
 	end
 
 	local pips = C4MK_Pips(cur, line.max)
 	local tail
 	if line.max == 1 then
-		tail = cur >= 1 and "已学" or ("需 " .. (C4MK_GateNeed(line, 1) * 2) .. " 级")
+		tail = cur >= 1 and ui("learned") or ui("req_level", C4MK_GateNeed(line, 1) * 2)
 	else
 		tail = cur .. " / " .. line.max
 	end
-	return name .. "    " .. pips .. "    " .. tail
+	return name .. "  " .. pips .. "  " .. tail
 end
 
 -- 悬停提示：名称/进度 + 下一级要花什么 + tra 里的技能说明（只在 C4MK_Refresh 里调用）
 local function LineTip(line, cur, name, sp, blocked)
 	local head, body
 	if line.kind == "hla" then
-		head = name .. "    " .. (cur >= 1 and "已学" or "未学")
-		body = cur >= 1 and "由 HLA 提供，不消耗技能点。" or "在 HLA 列表里选择「高等混元身法」，选中即完成修习。"
+		head = name .. "  " .. (cur >= 1 and ui("learned") or ui("unlearned"))
+		body = cur >= 1 and ui("hla_by") or ui("hla_hint")
 	elseif cur >= line.max then
-		head = name .. "    " .. cur .. " / " .. line.max
-		body = "已修满。"
+		head = name .. "  " .. cur .. " / " .. line.max
+		body = ui("full")
 	else
 		local nextLvl = cur + 1
 		local need = C4MK_GateNeed(line, nextLvl)
-		head = name .. "    " .. cur .. " / " .. line.max
-		body = "下一级：花 1 点（第 " .. nextLvl .. " 级"
+		head = name .. "  " .. cur .. " / " .. line.max
 		if C4MK_Granted(sp) < need then
-			body = body .. "，需角色等级 " .. (need * 2)
+			body = ui("next_locked", nextLvl, need * 2)
 		elseif need > 0 then
-			body = body .. "，等级已满足"
+			body = ui("next_met", nextLvl)
+		else
+			body = ui("next_plain", nextLvl)
 		end
-		body = body .. "）"
 		if blocked then
-			body = body .. "\n现在还不能加：" .. blocked
+			body = body .. "\n" .. ui("cannot", blocked)
 		end
 	end
 
 	local desc = txt("desc_" .. line.id)
 	if desc and desc ~= "" then
-		-- 中文没有空格，引擎不会自动折行，按显示宽度手工插入换行
-		return head .. "\n" .. body .. "\n\n" .. C4MK_Wrap(desc, 24)
+		-- 引擎不自动折行：按显示宽度手工插换行（英文按词断，中文按字断）
+		return head .. "\n" .. body .. "\n\n" .. C4MK_Wrap(desc, C4MK_UiWrap)
 	end
 	return head .. "\n" .. body
 end
@@ -306,9 +425,11 @@ function C4MK_Refresh()
 	local sp = C4MK_Sprite
 	if not sp then
 		C4MK_View = {}
-		C4MK_Summary = "剩余 0 点 · 已加 0 / 共 0"
+		C4MK_Summary = C4MK_Lbl("summary_empty")
 		return
 	end
+
+	C4MK_LoadUiText()
 
 	local view = {}
 	for i = 1, #C4MK_LINES do
@@ -323,8 +444,7 @@ function C4MK_Refresh()
 		}
 	end
 	C4MK_View = view
-	C4MK_Summary = "剩余 " .. C4MK_Left(sp) ..
-		" 点 · 已加 " .. C4MK_Spent(sp) .. " / 共 " .. C4MK_Granted(sp)
+	C4MK_Summary = ui("summary", C4MK_Left(sp), C4MK_Spent(sp), C4MK_Granted(sp))
 end
 
 -- 身法满 5 级要打 HLA 前置标志 AP_C4MKBDX0（opcode 313），否则高等身法在 HLA

@@ -34,4 +34,31 @@ C4MK_TXT = {
 	desc_f5 = "%d_f5%",
 	desc_f6 = "%d_f6%",
 	desc_f7 = "%d_f7%",
+
+	-- 面板 UI（v5.1）。键名与 lang/ui_keys.tsv、M_C4MK.lua 的 UI_TEXT_KEYS 一一对应
+	ui_title = "%ui_title%",
+	ui_close = "%ui_close%",
+	ui_sec_body = "%ui_sec_body%",
+	ui_sec_mind = "%ui_sec_mind%",
+	ui_sec_fist = "%ui_sec_fist%",
+	ui_summary = "%ui_summary%",
+	ui_summary_empty = "%ui_summary_empty%",
+	ui_learned = "%ui_learned%",
+	ui_unlearned = "%ui_unlearned%",
+	ui_req_level = "%ui_req_level%",
+	ui_full = "%ui_full%",
+	ui_next_plain = "%ui_next_plain%",
+	ui_next_locked = "%ui_next_locked%",
+	ui_next_met = "%ui_next_met%",
+	ui_cannot = "%ui_cannot%",
+	ui_hla_by = "%ui_hla_by%",
+	ui_hla_hint = "%ui_hla_hint%",
+	ui_no_target = "%ui_no_target%",
+	ui_hla_only = "%ui_hla_only%",
+	ui_maxed = "%ui_maxed%",
+	ui_no_points = "%ui_no_points%",
+	ui_need_level = "%ui_need_level%",
+
+	-- 提示文本折行宽度（显示单位：ASCII=1，CJK=2）的 strref；文本是 game.tra 的 @3005
+	wrap_ref = "%ui_wrap_ref%",
 }

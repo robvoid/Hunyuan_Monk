@@ -1,6 +1,6 @@
 # EEex 自定义 UI 面板 · 实践笔记
 
-> 整理日期：2026-11-28
+> 整理日期：2026-11-28（2026-12-11 增补 v5.1：多语言与窗口生命周期）
 > 来源：`bg-eeex-buffbot/docs/ui-menu-patterns.md`、`docs/weidu-packaging.md`（下称 BB-UI / BB-PKG）
 > 加上本项目实际踩过的坑。标 **[实测]** 的是我们在混元武僧面板里跑通过的，标 **[BB]** 的是照抄参考实现、尚未在本项目单独验证。
 > 目标读者：以后给 c4Monk 加面板（或别的 EEex mod）的人/agent。
@@ -127,6 +127,8 @@ PopMenu  → onclose → 元素从显示栈移除
 
 - **中文不自动折行**：引擎按空格断行，中文没有空格。长说明要在 Lua 里按显示宽度手工插 `\n`
   （ASCII 记 1、中文记 2，每行约 24 单位）。不要用 `utf8` 库——LuaJIT 运行时没有。
+  v5.1 起 `C4MK_Wrap` 对英文优先回退到行内最后一个空格（不从单词中间断），
+  宽度由 `M_C4MKT.lua` 的 `wrap_ref` 取回（文本是 tra 的 `@3005`：中文 24 / 英文 48）。
 - **图标不出 tooltip**：`label { bam ... }` 本身不触发悬停。在同样的 `area` 上叠一个只含
   `enabled true` + `tooltip lua` 的**透明 `text` 元素**（UI.MENU 里就是这种"纯悬停块"），
   悬停块上不要加 `action`。
@@ -208,3 +210,23 @@ Lua 两个运行时都要跑：`lua52.exe`（5.2.4）与 `tools/luajit_run.py`�
 
 BB 文档没有覆盖、本项目自己验证补充的：中文折行、图标悬停区、`rectangle` 越界不画、
 402 永久效果反复触发、`M_*.lua` 加载期崩溃。
+
+---
+
+## 10 v5.1：面板多语言（tra → strref → 只读缓存）
+
+面板文本在 v5.1 全部搬进 tra，运行期不再有中文字面量：
+
+1. **翻译源**：`c4Monk/lang/<weidu>/game.tra` 的 `@3000` 段（22 条 UI key），
+   `c4Monk/lang/ui_keys.tsv` 记录 id / key / `%d` 参数 / 槽位宽度预算。
+2. **安装期**：`lib/sp_ui.tph` 用 `RESOLVE_STR_REF (@3000..)` 把每条 UI 文本变成 strref，
+   注入 `lua/M_C4MKT.lua`（`%ui_*%` 占位符，`COPY ... EVAL`）；折行宽度也走同一条路
+   （`@3005` → `wrap_ref`，中文 24 / 英文 48 显示单位），**不再按语言写 `ACTION_IF`**。
+3. **运行期**：`C4MK_LoadUiText` 只在 `C4MK_Refresh`（有角色）里调 `Infinity_FetchString`，
+   把 22 条文本取进 `C4MK_UiText`；`.menu` 的静态标签用 `text lua "C4MK_Lbl('title')"`
+   每帧只查缓存。会话销毁回调与渲染路径都不碰引擎——和 §3 的生命周期规则同一条。
+4. **兜底**：`C4MK_UI_FALLBACK` 是英文内置串；`M_C4MKT.lua` 没注入时退回它，不会出现空行。
+5. **校验**：`tools/check_i18n.py`（id 对齐、占位符、UI key 注册、宽度预算、英文 tra 不许残留 CJK）；
+   离线桩测 `scripts/test_c4mk_lua.lua` 覆盖 UI 取词与英文折行。
+
+英文术语表见 `README_EN.md`；中英文本必须一一对应，改一侧跑一次校验脚本。

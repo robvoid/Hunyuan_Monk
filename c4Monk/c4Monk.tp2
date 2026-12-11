@@ -4,7 +4,7 @@ AUTHOR ~c4demon@gmail.com~
 VERSION ~v5.1~
 AUTO_EVAL_STRINGS
 
-README ~c4monk/lang/%LANGUAGE%/readme.pdf~
+README ~c4monk/lang/%LANGUAGE%/readme.pdf~ ~c4monk/lang/schinese/readme.pdf~
 
 AUTO_TRA ~%tra_loc%/lang/%s~
 
@@ -22,7 +22,11 @@ LANGUAGE
 							~c4monk/lang/schinese/prompts/prompts-%WEIDU_OS%.tra~
 							~c4monk/lang/schinese/setup.tra~
 							// ~c4monk/lang/schinese/game.tra~
-  
+
+LANGUAGE
+  ~English~ ~english~
+							~c4monk/lang/english/setup.tra~
+
 BEGIN @-101
 DESIGNATED 1
 REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet~ @-10000

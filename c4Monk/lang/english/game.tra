@@ -1,0 +1,350 @@
+// Hunyuan Monk - English game text
+// Keep ids in sync with lang/schinese/game.tra (tools/check_i18n.py enforces this).
+// Panel UI keys live in the 3000+ range; see lang/ui_keys.tsv.
+
+@1 = ~Hunyuan Monk~
+@2 = ~Hunyuan Monk~
+@3 = ~HUNYUAN MONK:
+Monks are warriors who seek perfection through contemplation as well as action. They are versatile fighters, especially skilled at unarmed combat without armor. As they grow, Hunyuan monks learn to diversify their unarmed strikes or to strengthen other aspects of their bodies, making themselves more valuable in battle.
+
+CLASS FEATURES:
+
+- Cannot wear any armor and loses the monk's innate Magic Resistance
+- Cannot use Stealth or Detect Traps
+- Can only attack unarmed; cannot use any weapon or equip an off-hand weapon
+- Base attacks per round with fists: 1; gains 1/2 attack per round every 3 levels, reaching 4 attacks at level 18
+- Fist damage improves with level: 1-8 damage at level 1, +1 maximum damage every 2 levels and +1 minimum damage every 4 levels (for example, 1-9 at level 2 and 2-10 at level 4)
+- Fists count as silver and cold iron weapons at level 1 and as +1 weapons at level 3; their enchantment bonus increases by 1 at levels 6, 10, 15, 21 and 28, with matching bonuses to hit and damage
+- +2 bonus to Saving Throws vs. Spells
+- Movement speed +2, plus a further +1 every 4 levels
+- Armor Class improves with level: base AC 7, improving by 1 every 2 levels, with an additional +1 bonus to AC against crushing, slashing and piercing attacks every 4 levels
+- Level 1: Gains Spirit Projection: for 2 rounds you become incorporeal, unable to act and immune to all damage, regenerating 5 hit points per second
+- Level 2: Gains Hunyuan Training: one skill point every 2 levels, spent on Hunyuan Movement Arts, Hunyuan Inner Arts or Hunyuan Fist Arts
+- Level 3: Gains Deflect Missiles: +1 AC against ranged weapons, plus a further +1 every 3 levels
+- Level 5: Immunity to all diseases, slow and haste
+- Level 8: +1 attack speed, plus a further +1 at level 12
+- Level 9: Immunity to charm
+- Level 11: Immunity to poison
+- Level 20: Immunity to non-magical weapons
+- Level 24: +1/2 attack per round
+- Level 30: +1/2 attack per round
+
+Hunyuan Movement Arts:
+Every 6 levels a Hunyuan monk may train one rank of Hunyuan Movement Arts. Each rank adds one daily use of one of the following stances, chosen when the art is used. A first-rank art lasts 1 turn; each additional rank extends the duration by 5 rounds. Up to 5 ranks can be learned. Using one stance while another is active replaces its effect.
+
+- Iron Shirt: Improves resistance to enemy weapon attacks. Each rank of Hunyuan Movement Arts temporarily adds 10% physical damage resistance.
+- Essence Aegis: Improves resistance to enemy magic. Each rank of Hunyuan Movement Arts temporarily adds 15% non-physical damage resistance.
+- Tiangang Aura: Strengthens you and all allies within 60 feet. Each rank grants you and your allies +1 to hit and +2 damage, and immunity to fear and morale failure. Allies who move more than a round away from the monk lose the effect.
+
+Hunyuan Inner Arts:
+Inner arts follow the movement of the heart. Four inner arts can be learned, and a Hunyuan monk must learn them in order.
+
+- Wave-Treading Step: First inner art. Your movement becomes unpredictable, making you harder to hit. +3 Armor Class and permanent protection from critical hits.
+- Cloudform Art: Second inner art. You evade area spells more effectively: +5 to Breath Weapon saving throws, +2 to Saving Throws vs. Spells and +20% Magic Resistance. Requires level 8.
+- Five Qi Convergence: Third inner art. Your wounds heal faster: regenerate 1 hit point every 2 seconds and gain +20 maximum hit points. Requires level 16.
+- Focused Essence: Ultimate inner art. Only a Hunyuan monk who has seen many battles and reached level 24 may learn it. You become immune to all mind-affecting effects and your critical hit range increases by 2.
+
+Hunyuan Fist Arts:
+Reduce the base damage of your unarmed strikes to learn one of the following 7 fist arts; your strikes gain the corresponding effect. Each art has 5 ranks. Elemental arts reduce the fist's crushing damage by 2 per rank, add 1d4 damage of the corresponding type and grant +1 to hit per rank. Physical arts reduce the fist's crushing damage by 2 per rank, add 1d3 damage of the corresponding type and grant +1 to hit per rank.
+
+- Ice Soul: Cold damage. Each hit has a 5%/8%/13%/21%/34% chance to slow the target for 6/9/12/15/18 seconds.
+- Blazing Flame: Fire damage. Deals splash damage equal to the fist's own damage to enemies within 15 feet of the target. Affected enemies also suffer -5% fire resistance for 2 rounds.
+- Thunder Peal: Lightning damage. Each hit has a 5%/8%/13%/21%/34% chance to stun the target for 2/3/4/5/6 seconds.
+- Bone Erosion: Acid damage. Each hit has a 5%/8%/13%/21%/34% chance to permanently lower the target's AC by 1.
+- Iron Cleave: Slashing damage. Powerful blows that are hard to withstand; at full rank they can deal tremendous damage. Each hit has a 5%/8%/13%/21%/34% chance to fatigue the target for 18 seconds. At rank 5, a 15% chance to maximize damage for the next 1.5 seconds and deal an extra 1d10 damage.
+- Heart Piercer: Piercing damage. Precise strikes that leave the target flustered; at full rank they can cause bleeding. Each hit has a 5%/8%/13%/21%/34% chance to increase the target's chance to miss for 6/9/12/15/18 seconds. At rank 5, a 15% chance to cause bleeding for 2 damage per second for 5 seconds.
+- Wind Flurry: No added damage. Sacrifices power for faster strikes. Each hit has an 8%/11%/14%/17%/20% chance to haste you for 4 seconds. At rank 3 the haste becomes Improved Haste. At rank 5, the base damage lost by learning Wind Flurry is reduced.~
+
+@10 = ~Fist~
+@11 = ~Fist +1~
+@12 = ~Fist +2~
+@13 = ~Fist +3~
+@14 = ~Fist +4~
+@15 = ~Fist +5~
+@16 = ~Fist +6~
+
+@100 = ~Hunyuan Training~
+@101 = ~No skill points are available (not yet gained or already spent). Try again at your next even-numbered level.~
+@102 = ~Choose an art to train from Hunyuan Movement Arts, Hunyuan Inner Arts or Hunyuan Fist Arts.~
+@103 = ~Do not train anything for now.~
+@104 = ~Choose a different art.~
+@105 = ~Training complete!~
+@106 = ~New skill point gained!~
+@107 = ~Hunyuan monks must fight unarmed and cannot use weapons!~
+@108 = ~Spirit Projection~
+@109 = ~Spirit Projection
+For 2 rounds the Hunyuan monk becomes incorporeal: unable to act and immune to all damage, regenerating 5 hit points per second.~
+@110 = ~Use the skill points you have gained to train Hunyuan Movement Arts, Hunyuan Inner Arts or Hunyuan Fist Arts.
+
+Hunyuan Movement Arts:
+Every 6 levels a Hunyuan monk may train one rank of Hunyuan Movement Arts. Each rank adds one daily use of one of the following stances, chosen when the art is used. A first-rank art lasts 1 turn; each additional rank extends the duration by 5 rounds. Up to 5 ranks can be learned. Using one stance while another is active replaces its effect.
+
+- Iron Shirt: Improves resistance to enemy weapon attacks. Each rank of Hunyuan Movement Arts temporarily adds 10% physical damage resistance.
+- Essence Aegis: Improves resistance to enemy magic. Each rank of Hunyuan Movement Arts temporarily adds 15% non-physical damage resistance.
+- Tiangang Aura: Strengthens you and all allies within 60 feet. Each rank grants you and your allies +1 to hit and +2 damage, and immunity to fear and morale failure. Allies who move more than a round away from the monk lose the effect.
+
+Hunyuan Inner Arts:
+Inner arts follow the movement of the heart. Four inner arts can be learned, and a Hunyuan monk must learn them in order.
+
+- Wave-Treading Step: First inner art. Your movement becomes unpredictable, making you harder to hit. +3 Armor Class and permanent protection from critical hits.
+- Cloudform Art: Second inner art. You evade area spells more effectively: +5 to Breath Weapon saving throws, +2 to Saving Throws vs. Spells and +20% Magic Resistance. Requires level 8.
+- Five Qi Convergence: Third inner art. Your wounds heal faster: regenerate 1 hit point every 2 seconds and gain +20 maximum hit points. Requires level 16.
+- Focused Essence: Ultimate inner art. Only a Hunyuan monk who has seen many battles and reached level 24 may learn it. You become immune to all mind-affecting effects and your critical hit range increases by 2.
+
+Hunyuan Fist Arts:
+Reduce the base damage of your unarmed strikes to learn one of the following 7 fist arts; your strikes gain the corresponding effect. Each art has 5 ranks. Elemental arts reduce the fist's crushing damage by 2 per rank, add 1d4 damage of the corresponding type and grant +1 to hit per rank. Physical arts reduce the fist's crushing damage by 2 per rank, add 1d3 damage of the corresponding type and grant +1 to hit per rank.
+
+- Ice Soul: Cold damage. Each hit has a 5%/8%/13%/21%/34% chance to slow the target for 6/9/12/15/18 seconds.
+- Blazing Flame: Fire damage. Deals splash damage equal to the fist's own damage to enemies within 15 feet of the target. Affected enemies also suffer -5% fire resistance for 2 rounds.
+- Thunder Peal: Lightning damage. Each hit has a 5%/8%/13%/21%/34% chance to stun the target for 2/3/4/5/6 seconds.
+- Bone Erosion: Acid damage. Each hit has a 5%/8%/13%/21%/34% chance to permanently lower the target's AC by 1.
+- Iron Cleave: Slashing damage. Powerful blows that are hard to withstand; at full rank they can deal tremendous damage. Each hit has a 5%/8%/13%/21%/34% chance to fatigue the target for 18 seconds. At rank 5, a 15% chance to maximize damage for the next 1.5 seconds and deal an extra 1d10 damage.
+- Heart Piercer: Piercing damage. Precise strikes that leave the target flustered; at full rank they can cause bleeding. Each hit has a 5%/8%/13%/21%/34% chance to increase the target's chance to miss for 6/9/12/15/18 seconds. At rank 5, a 15% chance to cause bleeding for 2 damage per second for 5 seconds.
+- Wind Flurry: No added damage. Sacrifices power for faster strikes. Each hit has an 8%/11%/14%/17%/20% chance to haste you for 4 seconds. At rank 3 the haste becomes Improved Haste. At rank 5, the base damage lost by learning Wind Flurry is reduced.~
+
+@200 = ~Hunyuan Movement Arts~
+@201 = ~Hunyuan Movement Arts I~
+@202 = ~Hunyuan Movement Arts II~
+@203 = ~Hunyuan Movement Arts III~
+@204 = ~Hunyuan Movement Arts IV~
+@205 = ~Hunyuan Movement Arts V~
+@206 = ~Refresh Movement Arts~
+@207 = ~You have not reached the level required to train a higher Movement Art. Choose another skill.~
+@208 = ~Movement Arts are already at maximum rank. Choose another skill.~
+
+@209 = ~Every 6 levels a Hunyuan monk may train one rank of Hunyuan Movement Arts. Each rank adds one daily use of one of the following stances, chosen when the art is used. A first-rank art lasts 1 turn; each additional rank extends the duration by 5 rounds. Up to 5 ranks can be learned. Using one stance while another is active replaces its effect.
+
+Iron Shirt: Improves resistance to enemy weapon attacks. Each rank of Hunyuan Movement Arts temporarily adds 10% physical damage resistance.
+
+Essence Aegis: Improves resistance to enemy magic. Each rank of Hunyuan Movement Arts temporarily adds 15% non-physical damage resistance.
+
+Tiangang Aura: Strengthens you and all allies within 60 feet. Each rank grants you and your allies +1 to hit and +2 damage, and immunity to fear and morale failure. Allies who move more than a round away from the monk lose the effect.~
+@210 = ~Greater Movement learned!~
+@250 = ~Anomalous Greater Movement count detected. Restoring...~
+
+@211 = ~Iron Shirt~
+@212 = ~Greater Iron Shirt~
+@221 = ~Essence Aegis~
+@222 = ~Greater Essence Aegis~
+@231 = ~Tiangang Aura~
+@232 = ~Greater Tiangang Aura~
+
+@300 = ~Hunyuan Inner Arts~
+@302 = ~All inner arts have been learned. Choose another category.~
+@303 = ~You have not reached the level required to train a higher Inner Art. Choose another skill.~
+@310 = ~Inner arts follow the movement of the heart. Four inner arts can be learned, and a Hunyuan monk must learn them in order.
+
+Wave-Treading Step: First inner art. Your movement becomes unpredictable, making you harder to hit. +3 Armor Class and permanent protection from critical hits.
+
+Cloudform Art: Second inner art. You evade area spells more effectively: +5 to Breath Weapon saving throws, +2 to Saving Throws vs. Spells and +20% Magic Resistance. Requires level 8.
+
+Five Qi Convergence: Third inner art. Your wounds heal faster: regenerate 1 hit point every 2 seconds and gain +20 maximum hit points. Requires level 16.
+
+Focused Essence: Ultimate inner art. Only a Hunyuan monk who has seen many battles and reached level 24 may learn it. You become immune to all mind-affecting effects and your critical hit range increases by 2.~
+@311 = ~Wave-Treading Step~
+@312 = ~Cloudform Art~
+@313 = ~Five Qi Convergence~
+@314 = ~Focused Essence~
+@317 = ~Wave-Treading Step: +3 Armor Class and permanent protection from critical hits.~
+@318 = ~Cloudform Art: +5 to Breath Weapon saving throws, +2 to Saving Throws vs. Spells and +20% Magic Resistance.~
+@319 = ~Five Qi Convergence: regenerate 1 hit point every 2 seconds and gain +20 maximum hit points.~
+@320 = ~Focused Essence: immunity to all mind-affecting effects and +2 critical hit range.~
+@321 = ~Train once every 6 levels. The first rank lasts 1 turn, and each further rank adds 5 rounds. On use, choose one of three stances: Iron Shirt (10% physical resistance per rank), Essence Aegis (15% non-physical resistance per rank) or Tiangang Aura (+1 to hit and +2 damage per rank, shared with allies within 60 feet).~
+@315 = ~Hunyuan Hood~
+@316 = ~Hunyuan Hood
+
+A hood worn by Hunyuan monks that offers some protection.
+
+Equipped abilities:
+- Protection from critical hits
+
+Weight: 0~
+
+@1000 = ~Hunyuan Fist Arts~
+@1002 = ~Reduce the base damage of your unarmed strikes to learn one of the following 7 fist arts; your strikes gain the corresponding effect. Each art has 5 ranks. Elemental arts reduce the fist's crushing damage by 2 per rank, add 1d4 damage of the corresponding type and grant +1 to hit per rank. Physical arts reduce the fist's crushing damage by 2 per rank, add 1d3 damage of the corresponding type and grant +1 to hit per rank.~
+
+@1100 = ~Ice Soul~
+@1101 = ~Ice Soul: Cold damage. Each hit has a 5%/8%/13%/21%/34% chance to slow the target for 6/9/12/15/18 seconds.~
+@1102 = ~Ice Soul is already at rank 5. Choose another fist art.~
+@1111 = ~Ice Soul I~
+@1121 = ~Ice Soul II~
+@1131 = ~Ice Soul III~
+@1141 = ~Ice Soul IV~
+@1151 = ~Ice Soul V~
+
+@1200 = ~Blazing Flame~
+@1201 = ~Blazing Flame: Fire damage. Deals splash damage equal to the fist's own damage to enemies within 15 feet of the target. Affected enemies also suffer -5% fire resistance for 2 rounds.~
+@1202 = ~Blazing Flame is already at rank 5. Choose another fist art.~
+@1211 = ~Blazing Flame I~
+@1221 = ~Blazing Flame II~
+@1231 = ~Blazing Flame III~
+@1241 = ~Blazing Flame IV~
+@1251 = ~Blazing Flame V~
+
+@1300 = ~Thunder Peal~
+@1301 = ~Thunder Peal: Lightning damage. Each hit has a 5%/8%/13%/21%/34% chance to stun the target for 2/3/4/5/6 seconds.~
+@1302 = ~Thunder Peal is already at rank 5. Choose another fist art.~
+@1311 = ~Thunder Peal I~
+@1321 = ~Thunder Peal II~
+@1331 = ~Thunder Peal III~
+@1341 = ~Thunder Peal IV~
+@1351 = ~Thunder Peal V~
+
+@1400 = ~Bone Erosion~
+@1401 = ~Bone Erosion: Acid damage. Each hit has a 5%/8%/13%/21%/34% chance to permanently lower the target's AC by 1.~
+@1402 = ~Bone Erosion is already at rank 5. Choose another fist art.~
+@1411 = ~Bone Erosion I~
+@1421 = ~Bone Erosion II~
+@1431 = ~Bone Erosion III~
+@1441 = ~Bone Erosion IV~
+@1451 = ~Bone Erosion V~
+
+@1500 = ~Iron Cleave~
+@1501 = ~Iron Cleave: Slashing damage. Powerful blows that are hard to withstand; at full rank they can deal tremendous damage. Each hit has a 5%/8%/13%/21%/34% chance to fatigue the target for 18 seconds. At rank 5, a 15% chance to maximize damage for the next 1.5 seconds and deal an extra 1d10 damage.~
+@1502 = ~Iron Cleave is already at rank 5. Choose another fist art.~
+@1511 = ~Iron Cleave I~
+@1521 = ~Iron Cleave II~
+@1531 = ~Iron Cleave III~
+@1541 = ~Iron Cleave IV~
+@1551 = ~Iron Cleave V~
+@1561 = ~Iron Cleave: Fatigue~
+@1571 = ~Iron Cleave: Mighty Blow~
+
+@1600 = ~Heart Piercer~
+@1601 = ~Heart Piercer: Piercing damage. Precise strikes that leave the target flustered; at full rank they can cause bleeding. Each hit has a 5%/8%/13%/21%/34% chance to increase the target's chance to miss for 6/9/12/15/18 seconds. At rank 5, a 15% chance to cause bleeding for 2 damage per second for 5 seconds.~
+@1602 = ~Heart Piercer is already at rank 5. Choose another fist art.~
+@1611 = ~Heart Piercer I~
+@1621 = ~Heart Piercer II~
+@1631 = ~Heart Piercer III~
+@1641 = ~Heart Piercer IV~
+@1651 = ~Heart Piercer V~
+@1661 = ~Heart Piercer: Distraction~
+@1671 = ~Heart Piercer: Bleeding~
+
+@1700 = ~Wind Flurry~
+@1701 = ~Wind Flurry: No added damage. Sacrifices power for faster strikes. Each hit has an 8%/11%/14%/17%/20% chance to haste you for 4 seconds. At rank 3 the haste becomes Improved Haste. At rank 5, the base damage lost by learning Wind Flurry is reduced.~
+@1702 = ~Wind Flurry is already at rank 5. Choose another fist art.~
+@1711 = ~Wind Flurry I~
+@1721 = ~Wind Flurry II~
+@1731 = ~Wind Flurry III~
+@1741 = ~Wind Flurry IV~
+@1751 = ~Wind Flurry V~
+@1761 = ~Wind Flurry: Swiftness~
+
+// HLA
+
+@2001 = ~Hunyuan Tempest~
+@2002 = ~Hunyuan Tempest
+
+While active, the Hunyuan monk unleashes a meteoric flurry of blows, doubling attacks per round and movement speed. Lasts 36 seconds at level 20, increasing by 18 seconds for every 10 levels thereafter.~
+
+@2003 = ~Weakness Sense~
+@2004 = ~Weakness Sense
+
+Sense the weaknesses of your enemies to increase your own damage. Each selection increases Hunyuan Fist Arts damage by 8%; can be taken 10 times.~
+
+@2005 = ~Hunyuan Reclamation~
+@2006 = ~Hunyuan Reclamation
+
+Recover the crushing damage lost to Hunyuan Fist Arts. Each selection adds 3 points of base crushing damage; can be taken 10 times.~
+
+@2007 = ~Greater Movement~
+@2008 = ~Greater Movement
+
+Greater Movement can only be learned after reaching rank 5 of Hunyuan Movement Arts. Its effects are stronger and its duration increases to 5 turns.
+
+Iron Shirt: Resistance to all physical damage increases to 65%, and each round you gain one chance to become completely immune to physical damage.
+
+Golden Bell: Complete immunity to all non-physical damage.
+
+Tiangang Aura: You and your allies gain +3 minimum melee and ranged damage and 1/2 extra attack per round.~
+
+@2009 = ~Extra Skill Point~
+@2010 = ~Extra Skill Point
+
+Gain one additional Hunyuan Training; can be taken up to 5 times.~
+
+@2011 = ~Skyrend Palm I~
+@2012 = ~Skyrend Palm I
+
+Each hit has a 20% chance to gain one stack of Qiankun Coalescence. At 4 stacks, your next hit unleashes Skyrend Strike.
+
+Skyrend Strike: Increases the base damage of your unarmed strikes by 60%, increases the damage added by Hunyuan Fist Arts by 10% (stacking with Weakness Sense) and increases your critical hit chance by 35%.
+
+Coalescence lasts 3 rounds; each successful application refreshes the duration. If you fail to gain another stack or unleash Skyrend Strike within that time, all accumulated stacks are lost.~
+
+@2013 = ~Skyrend Palm II~
+@2014 = ~Skyrend Palm II
+
+Each hit has a 40% chance to gain one stack of Qiankun Coalescence. At 4 stacks, your next hit unleashes Skyrend Strike.
+
+Skyrend Strike: Increases the base damage of your unarmed strikes by 70%, increases the damage added by Hunyuan Fist Arts by 20% (stacking with Weakness Sense) and increases your critical hit chance by 35%.
+
+Coalescence lasts 3 rounds; each successful application refreshes the duration. If you fail to gain another stack or unleash Skyrend Strike within that time, all accumulated stacks are lost.
+
+Requires: Skyrend Palm I~
+
+@2015 = ~Skyrend Palm III~
+@2016 = ~Skyrend Palm III
+
+Each hit has a 60% chance to gain one stack of Qiankun Coalescence. At 4 stacks, your next hit unleashes Skyrend Strike.
+
+Skyrend Strike: Increases the base damage of your unarmed strikes by 80%, increases the damage added by Hunyuan Fist Arts by 30% (stacking with Weakness Sense) and increases your critical hit chance by 35%.
+
+Coalescence lasts 3 rounds; each successful application refreshes the duration. If you fail to gain another stack or unleash Skyrend Strike within that time, all accumulated stacks are lost.
+
+Requires: Skyrend Palm II~
+
+@2017 = ~Skyrend Palm IV~
+@2018 = ~Skyrend Palm IV
+
+Each hit has an 80% chance to gain one stack of Qiankun Coalescence. At 4 stacks, your next hit unleashes Skyrend Strike.
+
+Skyrend Strike: Increases the base damage of your unarmed strikes by 90%, increases the damage added by Hunyuan Fist Arts by 40% (stacking with Weakness Sense) and increases your critical hit chance by 35%.
+
+Coalescence lasts 3 rounds; each successful application refreshes the duration. If you fail to gain another stack or unleash Skyrend Strike within that time, all accumulated stacks are lost.
+
+Requires: Skyrend Palm III~
+
+@2019 = ~Skyrend Palm V~
+@2020 = ~Skyrend Palm V
+
+Each hit has a 100% chance to gain one stack of Qiankun Coalescence. At 4 stacks, your next hit unleashes Skyrend Strike.
+
+Skyrend Strike: Increases the base damage of your unarmed strikes by 100%, increases the damage added by Hunyuan Fist Arts by 50% (stacking with Weakness Sense) and increases your critical hit chance by 35%.
+
+Coalescence lasts 3 rounds; each successful application refreshes the duration. If you fail to gain another stack or unleash Skyrend Strike within that time, all accumulated stacks are lost.
+
+Requires: Skyrend Palm IV~
+
+@2021 = ~Skyrend Strike~
+
+// Panel UI (resolved to strrefs by lib/sp_ui.tph; see lang/ui_keys.tsv)
+
+@3000 = ~Hunyuan Monk · Skill Points~
+@3001 = ~Close~
+@3002 = ~〔Movement Arts〕~
+@3003 = ~〔Inner Arts〕~
+@3004 = ~〔Fist Arts〕~
+@3010 = ~%d left · %d / %d spent~
+@3011 = ~0 left · 0 / 0 spent~
+@3012 = ~Learned~
+@3013 = ~Unlearned~
+@3014 = ~Requires level %d~
+@3015 = ~Fully trained.~
+@3016 = ~Next rank: 1 point (rank %d)~
+@3017 = ~Next rank: 1 point (rank %d, requires character level %d)~
+@3018 = ~Next rank: 1 point (rank %d, level requirement met)~
+@3019 = ~Cannot add yet: %s~
+@3020 = ~Granted by an HLA; costs no skill points.~
+@3021 = ~Choose "Greater Movement" from the HLA list to learn it.~
+@3022 = ~No target character~
+@3023 = ~Greater Movement is granted by an HLA~
+@3024 = ~Already at maximum rank~
+@3025 = ~Not enough skill points~
+@3026 = ~Requires character level %d~
+
+// Panel tooltip wrap width, in display units (ASCII = 1, CJK = 2).
+// Latin-script / other narrow scripts: ~48~; CJK and Hangul: ~24~.
+// Not a UI string: lib/sp_ui.tph resolves it to a strref and M_C4MK.lua reads the number.
+@3005 = ~48~
