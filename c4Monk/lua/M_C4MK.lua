@@ -1,4 +1,4 @@
--- 混元武僧 v5.0 · 技能点面板
+-- 混元武僧 v5.1 · 技能点面板
 -- 版面在 c4mksp.menu；本文件负责账本、加点规则、页面开关。
 -- 依赖：EEex v1.3.1（Infinity_PushMenu / EEex_Sprite_*LocalInt / EEex_Action_* / EEex_Key_*）
 -- 语法约束：必须同时能在 Lua 5.2.4 与 LuaJIT 2.1(5.1) 下运行 —— 不用 goto / 整除 / 位运算 / table.unpack。
@@ -11,6 +11,8 @@ C4MK_IsOpen   = false
 C4MK_Sprite   = nil      -- 页面锁定的角色（开页时定格，避免串号）
 C4MK_Summary  = ""
 C4MK_ClosedAt = nil      -- 关闭时刻（os.time），用于 2 秒内不重复弹回
+C4MK_View     = {}       -- 渲染缓存：id -> { text, tip, can }（引擎每帧读这里，不读引擎）
+C4MK_PendingPop = false  -- 会话销毁时置位：残栈留到下一个安全时机（首次按键/开页）再收
 
 -- 调试开关（发布版全部关闭）
 --   C4MK_DEBUG     = true  消息栏/控制台打 [C4MK] 面包屑，并跑 C4MK_Open 里的 SetArea 探针
@@ -179,8 +181,11 @@ function C4MK_BlockReason(id)
 	return nil
 end
 
+-- 渲染路径入口（.menu 的 clickable lua 每帧求值）：只读缓存。
+-- 真正的判定在 C4MK_Refresh 里算好（C4MK_Buy 点击时还会再校验一次，不靠灰显挡人）。
 function C4MK_CanBuy(id)
-	return C4MK_BlockReason(id) == nil
+	local v = C4MK_View[id]
+	return v ~= nil and v.can == true
 end
 
 -- 第 n 级要施放的法术
@@ -225,14 +230,16 @@ function C4MK_Pips(cur, max)
 	return repeat_str("●", cur) .. repeat_str("○", max - cur)
 end
 
--- 每行显示的文字（.menu 里用 text lua "C4MK_Text('f1')"）
-function C4MK_Text(id)
-	local line = C4MK_Line(id)
-	if not line then return "?" end
-	local sp = C4MK_Sprite
-	local cur = loc(sp, line.var)
-	local name = C4MK_Name(line)
+-- ⚠️ 渲染路径不许碰引擎：
+-- .menu 里的 `text lua` / `tooltip lua` / `clickable lua` 由引擎**每帧求值**，
+-- 而 Infinity_PushMenu 上去的面板在快速读档窗口里还活着——那时 C4MK_Sprite
+-- 指向的角色已被引擎释放，再调 EEex_Sprite_GetLocalInt / Infinity_FetchString
+-- 就是解引用野指针（bg-eeex-combat-stats 0.90.5 的 0xC0000409 崩溃就是这个）。
+-- 所以 C4MK_Text / C4MK_Tip / C4MK_CanBuy 只读 C4MK_View；
+-- 真正读引擎的只有 C4MK_Refresh，只在「开页 / 加点 / 会话建立」这些安全时机跑。
 
+-- 行文字（只在 C4MK_Refresh 里调用）
+local function LineText(line, cur, name)
 	if line.kind == "hla" then
 		return name .. "    " .. (cur >= 1 and "已学" or "未学")
 	end
@@ -247,14 +254,8 @@ function C4MK_Text(id)
 	return name .. "    " .. pips .. "    " .. tail
 end
 
--- 悬停提示：名称/进度 + 下一级要花什么 + tra 里的技能说明
-function C4MK_Tip(id)
-	local line = C4MK_Line(id)
-	if not line then return "" end
-	local sp = C4MK_Sprite
-	local cur = loc(sp, line.var)
-	local name = C4MK_Name(line)
-
+-- 悬停提示：名称/进度 + 下一级要花什么 + tra 里的技能说明（只在 C4MK_Refresh 里调用）
+local function LineTip(line, cur, name, sp, blocked)
 	local head, body
 	if line.kind == "hla" then
 		head = name .. "    " .. (cur >= 1 and "已学" or "未学")
@@ -273,12 +274,12 @@ function C4MK_Tip(id)
 			body = body .. "，等级已满足"
 		end
 		body = body .. "）"
-		if C4MK_BlockReason(id) then
-			body = body .. "\n现在还不能加：" .. C4MK_BlockReason(id)
+		if blocked then
+			body = body .. "\n现在还不能加：" .. blocked
 		end
 	end
 
-	local desc = txt("desc_" .. id)
+	local desc = txt("desc_" .. line.id)
 	if desc and desc ~= "" then
 		-- 中文没有空格，引擎不会自动折行，按显示宽度手工插入换行
 		return head .. "\n" .. body .. "\n\n" .. C4MK_Wrap(desc, 24)
@@ -286,8 +287,42 @@ function C4MK_Tip(id)
 	return head .. "\n" .. body
 end
 
+-- 渲染路径入口（.menu 每帧求值）：只读缓存，不调任何引擎函数
+function C4MK_Text(id)
+	local v = C4MK_View[id]
+	if v and v.text then return v.text end
+	return ""
+end
+
+function C4MK_Tip(id)
+	local v = C4MK_View[id]
+	if v and v.tip then return v.tip end
+	return ""
+end
+
+-- 唯一读引擎的显示入口。没有角色（文件加载期 / 会话销毁后）时只清缓存，
+-- 一个引擎函数都不调 —— 会话销毁回调里也会走这条分支。
 function C4MK_Refresh()
 	local sp = C4MK_Sprite
+	if not sp then
+		C4MK_View = {}
+		C4MK_Summary = "剩余 0 点 · 已加 0 / 共 0"
+		return
+	end
+
+	local view = {}
+	for i = 1, #C4MK_LINES do
+		local line = C4MK_LINES[i]
+		local cur = loc(sp, line.var)
+		local name = C4MK_Name(line)
+		local blocked = C4MK_BlockReason(line.id)
+		view[line.id] = {
+			text = LineText(line, cur, name),
+			tip  = LineTip(line, cur, name, sp, blocked),
+			can  = (blocked == nil),
+		}
+	end
+	C4MK_View = view
 	C4MK_Summary = "剩余 " .. C4MK_Left(sp) ..
 		" 点 · 已加 " .. C4MK_Spent(sp) .. " / 共 " .. C4MK_Granted(sp)
 end
@@ -320,6 +355,12 @@ function C4MK_IsPanelOpen()
 end
 
 function C4MK_Open(sprite)
+	-- 会话销毁时留下的残栈：这里（UI 已就绪、玩家主动开页）是安全时机，先收掉再开。
+	if C4MK_PendingPop then
+		C4MK_PendingPop = false
+		if C4MK_IsPanelOpen() then pcall(Infinity_PopMenu, C4MK_MenuName) end
+		C4MK_IsOpen = false
+	end
 	C4MK_Sprite = sprite or EEex_Sprite_GetSelected()
 	-- 补标志是附带动作，失败也不能挡住开页
 	pcall(C4MK_EnsureBodyHLA, C4MK_Sprite)
@@ -352,9 +393,10 @@ function C4MK_Close()
 	C4MK_ClosedAt = C4MK_Now()
 end
 
--- 退出到主菜单 / 读档 / 关游戏时强制收起：
--- 引擎已经把会话清掉，但菜单栈不会自动清，面板会挂在主菜单上，
--- 下次进游戏再点一下就崩；同时 C4MK_Sprite 已经失效，必须一起清掉。
+-- 强制收起面板。⚠️ 只能在「会话还活着」时调：HUD 的 onClose 那条路（界面还在）。
+-- 会话销毁回调里一律不碰 UI —— 那时界面栈可能已经拆了，
+-- Infinity_IsMenuOnStack / Infinity_PopMenu 会落到已释放的对象上（bg-eeex-combat-stats 0.90.6 的崩溃）。
+-- 清掉角色指针与渲染缓存：旧指针已失效，面板每帧求值也不能再拿它读引擎。
 function C4MK_ForceClose(reason)
 	local wasOpen = C4MK_IsPanelOpen()
 	if wasOpen and Infinity_PopMenu then
@@ -364,6 +406,9 @@ function C4MK_ForceClose(reason)
 	C4MK_IsOpen = false
 	C4MK_Sprite = nil
 	C4MK_ClosedAt = nil
+	C4MK_View = {}
+	C4MK_Summary = ""
+	C4MK_PendingPop = false
 	return wasOpen
 end
 
@@ -413,14 +458,34 @@ function C4MKUI(op402, sprite)
 	C4MK_Open(sprite)
 end
 
--- 调试热键（默认关，见文件顶部 C4MK_DEBUG_KEY）
---   正式入口是先天能力「技能学习」（opcode 402）；这个 K 只是排查时的后门
-if C4MK_DEBUG_KEY and EEex_Key_GetFromName and EEex_Key_AddPressedListener then
-	C4MK_DebugKey = EEex_Key_GetFromName("k")
+-- 按键监听：① 读档后第一次按键把可能残留的旧面板收掉（会话销毁回调里不能做的 UI
+-- 调用挪到这里）；② 调试热键（默认关，见文件顶部 C4MK_DEBUG_KEY）。
+--   正式入口是先天能力「技能学习」（opcode 402）；这个 K 只是排查时的后门。
+-- 注意：EEex_Key_GetFromName 底层是 SDL 引擎调用，不能在 M_*.lua 顶层跑（加载期会崩），
+-- 所以调试键在第一次按键时才解析。
+C4MK_DebugKey = nil
+if EEex_Key_AddPressedListener then
 	EEex_Key_AddPressedListener(function(key)
-		if key == C4MK_DebugKey then
-			C4MK_Dbg("key K pressed")
-			C4MK_Toggle()
+		if C4MK_PendingPop then
+			C4MK_PendingPop = false
+			-- 先问引擎在不在栈上：面板一般随世界界面一起销毁，没事就别盲弹
+			pcall(function()
+				if Infinity_IsMenuOnStack and Infinity_PopMenu then
+					local on = Infinity_IsMenuOnStack(C4MK_MenuName)
+					if on == true or on == 1 then Infinity_PopMenu(C4MK_MenuName) end
+				end
+			end)
+			C4MK_IsOpen = false
+			C4MK_Dbg("pending pop cleared")
+		end
+		if C4MK_DEBUG_KEY then
+			if not C4MK_DebugKey and EEex_Key_GetFromName then
+				C4MK_DebugKey = EEex_Key_GetFromName("k")
+			end
+			if C4MK_DebugKey and key == C4MK_DebugKey then
+				C4MK_Dbg("key K pressed")
+				C4MK_Toggle()
+			end
 		end
 	end)
 end
@@ -441,11 +506,19 @@ if EEex_Menu_LoadFile and EEex_Menu_AddAfterMainFileLoadedListener then
 	end)
 end
 
--- 会话销毁（回主菜单 / 读档 / 退游戏）：先把面板从菜单栈摘下来，再清掉角色指针
+-- 会话销毁（回主菜单 / 读档 / 退游戏）：**只清内存，不碰 UI/引擎**。
+-- 回调时机是「引擎已经清理完会话」，界面栈可能已经拆掉 ——
+-- 这里调 Infinity_IsMenuOnStack / Infinity_PopMenu 会落到已释放对象上
+-- （bg-eeex-combat-stats 0.90.6：面板开着快速读档必崩 0xC0000409 就是这一步）。
+-- 残留面板留到下一次安全时机收：读档后第一次按键（上面的按键监听），或开页时（C4MK_Open）。
 if EEex_GameState_AddDestroyedListener then
 	EEex_GameState_AddDestroyedListener(function()
-		local ok, err = pcall(C4MK_ForceClose, "destroyed")
-		if not ok and C4MK_DEBUG then pcall(print, "[C4MK] destroyed close -> " .. tostring(err)) end
+		C4MK_PendingPop = true
+		C4MK_IsOpen = false
+		C4MK_Sprite = nil
+		C4MK_ClosedAt = nil
+		C4MK_View = {}
+		C4MK_Summary = ""
 	end)
 end
 
@@ -458,8 +531,11 @@ if EEex_GameState_AddInitializedListener then
 				if on == true or on == 1 then Infinity_PopMenu(C4MK_MenuName) end
 			end
 		end)
+		C4MK_PendingPop = false
 		C4MK_IsOpen = false
 		C4MK_Sprite = nil
+		C4MK_View = {}
+		C4MK_Summary = ""
 	end)
 end
 

@@ -89,15 +89,23 @@ PopMenu  → onclose → 元素从显示栈移除
 ```
 
 - 多个菜单可同时在栈上，后 push 的在上层、先收输入。
+- **渲染路径（`text lua` / `tooltip lua` / `clickable lua`）不许碰引擎**：引擎**每帧**都求值这些表达式，
+  而 `Infinity_PushMenu` 上去的面板在**快速读档窗口里还活着**——那时缓存的角色/sprite 指针已被释放，
+  `EEex_Sprite_GetLocalInt` / `Infinity_FetchString` 就是在解引用野指针
+  （`bg-eeex-combat-stats` 0.90.5：面板开着快速读档必崩 `0xC0000409`）。所以这几个函数只读
+  **开页时算好的缓存**（本项目 `C4MK_View`），读引擎的只有 `C4MK_Refresh`，只在开页 / 加点时跑。
 - **会话结束（回主菜单 / 读档 / 退游戏）不会自动清菜单栈**：面板会挂在主菜单上，下次进游戏崩。
-  三层处理（2026-12-04 落地）：
+  三层处理（2026-12-04 落地，2026-12-11 按 gsCombatStats 0.90.6 修正第 2 层）：
   1. **主路径**：挂 `WORLD_ACTIONBAR` 的 `onClose`——`EEex_Menu_Find` 拿到菜单，
      `EEex_Menu_GetItemFunction(menu.reference_onClose)` 存旧函数，
      `EEex_Menu_SetItemFunction` 换成「先 `Infinity_PopMenu` 收自己的，再调旧函数」。
-     HUD 一收（回主菜单、换界面）子面板就跟着收，比会话销毁更早；buffbot 和 EEex 的
-     `B3EffMen.lua` 都是这个写法。
-  2. `EEex_GameState_AddDestroyedListener`：再 `Infinity_PopMenu` 一次兜底，并清缓存的角色指针。
-  3. `EEex_GameState_AddInitializedListener`：新会话开始清脏栈。
+     HUD 一收（回主菜单、换界面）子面板就跟着收，比会话销毁更早；**这一层可以调 UI**（界面还活着）。
+  2. `EEex_GameState_AddDestroyedListener`：**只清内存，一个 UI/引擎函数都不调**——回调时机是
+     「引擎已清理完会话」，`Infinity_IsMenuOnStack` / `Infinity_PopMenu` 可能落到已经拆掉的界面栈上
+     （0.90.6 的崩溃就出在这里，之前这一步是「再 PopMenu 一次兜底」，是错的）。置 `pendingPop`，
+     残栈留到**读档后第一次按键**（`EEex_Key_AddPressedListener` 里先问栈再弹）或开页时收。
+     同时必须清 `C4MK_Sprite` 与渲染缓存，旧指针不能再被每帧求值摸到。
+  3. `EEex_GameState_AddInitializedListener`：新会话开始清脏栈（这里时机安全，可以调 UI）。
 - 关闭方式：面板内按钮调 `Infinity_PopMenu("<name>")`；`ignoreesc` 时 ESC 无效。
 - **防止"关了又弹回来"**：如果打开动作是脚本/效果触发（如 opcode 402），关闭后加一段**时间窗口**抑制
   （本项目：关闭后 2 秒内的触发忽略）；另外"已经开着就直接返回"。
@@ -173,14 +181,16 @@ Lua 两个运行时都要跑：`lua52.exe`（5.2.4）与 `tools/luajit_run.py`�
    改成时间窗口（关闭后 2 秒）+ "已开着就返回"。
 10. **退出到主菜单不弹面板** → 面板会留在主菜单上；再点进游戏（新游戏/读档）直接崩。
     引擎销毁会话时**不会自动清菜单栈**，而 `Infinity_IsMenuOnStack` 之后仍然为真。
-    修法（2026-12-04 已在 `M_C4MK.lua` 落地，三层）：
+    修法（2026-12-04 落地，2026-12-11 按 gsCombatStats 0.90.5/0.90.6 补两条）：
     - **主路径**：挂 `WORLD_ACTIONBAR.onClose`（`EEex_Menu_Find` + `Get/SetItemFunction`），
       HUD 收起时先 `Infinity_PopMenu(C4MK_MenuName)` 再走原回调；
-    - `EEex_GameState_AddDestroyedListener` 里再 `Infinity_PopMenu` 兜底，并把 `C4MK_IsOpen = false`、
-      `C4MK_Sprite = nil`（旧角色指针已失效，留着下次 `C4MK_Refresh` 会解引用）；
+    - `EEex_GameState_AddDestroyedListener`：**只清内存**（`C4MK_IsOpen = false`、`C4MK_Sprite = nil`、
+      `C4MK_View = {}`）并置 `C4MK_PendingPop`。**不要在这里弹面板**——那时界面栈可能已拆；
+    - 残栈留到读档后第一次按键（`EEex_Key_AddPressedListener` 里先问栈再弹），开页时也先收一遍；
     - `EEex_GameState_AddInitializedListener` 里再兜一次脏栈（防上一次异常退出）。
-    - 另：面板的 `text lua` 回调在会话销毁/未加载时不能碰引擎对象（返回空串即可），
-      `C4MK_Refresh` 这类函数要么有 nil 保护、要么先判状态。
+    - 另：面板的 `text lua` / `tooltip lua` / `clickable lua` **每帧被引擎拉、且跨快速读档存活**，
+      所以这些函数不许调引擎对象——只读开页时算好的缓存（`C4MK_View`），否则读档瞬间就是野指针
+      （0.90.5 的 `0xC0000409`）。`C4MK_Refresh` 是唯一读引擎的显示入口，只在有角色时跑。
 
 ---
 
