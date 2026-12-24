@@ -1,4 +1,4 @@
--- 混元武僧 v5.1 · 技能点面板
+-- 混元武僧 v5.2 · 技能点面板
 -- 版面在 c4mksp.menu；本文件负责账本、加点规则、页面开关。
 -- 依赖：EEex v1.3.1（Infinity_PushMenu / EEex_Sprite_*LocalInt / EEex_Action_* / EEex_Key_*）
 -- 语法约束：必须同时能在 Lua 5.2.4 与 LuaJIT 2.1(5.1) 下运行 —— 不用 goto / 整除 / 位运算 / table.unpack。

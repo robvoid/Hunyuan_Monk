@@ -6,7 +6,7 @@
 
 **Visual design: 果子狸**
 
-**Version: v5.1**
+**Version: v5.2**
 
 **Supported languages: Simplified Chinese / English**
 
@@ -83,6 +83,8 @@ Reduce the base damage of your unarmed strikes to learn one of the following 7 f
 
 ## Changelog
 
+- v5.2 2026.12
+  - Fixed the observer issue and improved performance.
 - v5.1 2026.12
   - Added multi-language support: tra is the single translation source, panel UI strings are also resolved to strrefs and injected into M_C4MKT.lua at install time, and a new English tra (lang/english) is included.
   - Fixed skill point panel window lifecycle issues: a leftover panel and a stale character pointer could crash the game; the panel is now cleaned up when the session is destroyed.
